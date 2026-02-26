@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Brand ─────────────────────── */
+  --brand: #0033FF;
+  --brand-dark: #0025CC;
+  --brand-light: #3D5EFF;
+  --brand-pale: #EEF1FF;
+  --brand-glow: rgba(0, 51, 255, 0.15);
+
+  /* ── UI Surfaces ────────────────── */
+  --bg: #F5F6FF;
+  --white: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface2: #F0F2FF;
+  --surface3: #E8EBFF;
+  --border: rgba(0, 51, 255, 0.1);
+  --border2: rgba(0, 51, 255, 0.18);
+
+  /* ── Text ───────────────────────── */
+  --text: #0D0F2B;
+  --text2: #525875;
+  --text3: #9498B8;
+
+  /* ── Status Colors ──────────────── */
+  --green: #00C26A;
+  --green-dim: rgba(0, 194, 106, 0.12);
+  --orange: #FF6B2B;
+  --orange-dim: rgba(255, 107, 43, 0.12);
+  --pink: #FF3DA6;
+  --pink-dim: rgba(255, 61, 166, 0.12);
+  --yellow: #FFD12E;
+  --yellow-dim: rgba(255, 209, 46, 0.14);
+
+  /* ── Layout ─────────────────────── */
+  --sidebar-w: 230px;
+  --topbar-h: 56px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-pill: 100px;
+
+  /* ── Shadows ────────────────────── */
+  --shadow-sm: 0 1px 4px rgba(0, 51, 255, 0.06);
+  --shadow: 0 4px 16px rgba(0, 51, 255, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 51, 255, 0.14);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+
+/* ── Global resets ── */
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+input, select, textarea { font-family: inherit; outline: none; }
+a { text-decoration: none; color: inherit; }
+
+/* ── Utility classes ── */
+.font-display { font-family: 'Nunito', sans-serif; }
+.font-weight-800 { font-weight: 800; }
+.text-brand { color: var(--brand); }
+.text-muted { color: var(--text2); }
+.text-faint { color: var(--text3); }
+
+/* ── Tags / Badges ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+}
+.tag-brand { background: var(--brand-pale); color: var(--brand); }
+.tag-green { background: var(--green-dim); color: var(--green); }
+.tag-orange { background: var(--orange-dim); color: var(--orange); }
+.tag-pink { background: var(--pink-dim); color: var(--pink); }
+.tag-yellow { background: var(--yellow-dim); color: #A07800; }
+.tag-gray { background: #F0F0F5; color: #6B7280; }
+
+/* ── Progress bar ── */
+.bar-bg { height: 5px; border-radius: 3px; background: var(--surface3); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--brand); }
+.bar-fill.green { background: var(--green); }
+.bar-fill.orange { background: var(--orange); }
+
+/* ── Card ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Section header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text2);
+  white-space: nowrap;
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--brand); }
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px 2px 0 0;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  padding: 0 18px;
+  height: 36px;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--brand);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 51, 255, 0.25);
+}
+.btn-primary:hover { background: var(--brand-light); }
+.btn-secondary {
+  background: var(--brand-pale);
+  color: var(--brand);
+  border: 1px solid var(--border2);
+}
+.btn-secondary:hover { background: var(--surface3); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface2); }
+.btn-sm { height: 30px; font-size: 12px; padding: 0 12px; }
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Form fields ── */
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text3);
+  margin-bottom: 5px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand);
+  background: var(--white);
+}
+.fields-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* ── Table ── */
+.table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table-head {
+  display: grid;
+  padding: 10px 16px;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text3);
+  background: var(--surface2);
+}
+.table-row {
+  display: grid;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  transition: background 0.1s;
+  cursor: pointer;
+}
+.table-row:last-child { border-bottom: none; }
+.table-row:hover { background: var(--surface2); }
+
+/* ── Avatar ── */
+.avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+.avatar-sm { width: 28px; height: 28px; font-size: 11px; }
+.avatar-md { width: 36px; height: 36px; font-size: 14px; }
+.avatar-lg { width: 44px; height: 44px; font-size: 16px; }
